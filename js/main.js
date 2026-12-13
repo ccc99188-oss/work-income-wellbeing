@@ -339,7 +339,7 @@
     }
 
     var lines = C.simulatorReflection(s);
-    $('#simReflect').innerHTML = '<p class="r-title">此刻可以思考的方向</p><p class="note" style="margin-bottom:.5em">目前比較對象：' + esc(groupLabel(s, s.referenceGroup)) + '</p>' +
+    $('#simReflect').innerHTML = '<p class="note" style="margin-bottom:.5em">目前比較對象：' + esc(groupLabel(s, s.referenceGroup)) + '</p>' +
       lines.map(function (l) { return '<p>' + l + '</p>'; }).join('');
   }
 
@@ -360,6 +360,8 @@
         note = '示範數值：相對收入感受 3、收入充足感 8、公平感 7、在意程度 2。相對偏低，但生活足夠、也接受差距。';
       }
       $('#tryNote').textContent = note;
+      // 試用情境時展開「此刻可以思考的方向」，讓讀者看到反思的變化
+      $('#simReflect').closest('details').open = true;
     });
   });
 
@@ -448,7 +450,7 @@
       '</dl>';
 
     var list = C.scenarios(s);
-    $('#tensions').innerHTML = '<h3>目前可能值得探索的矛盾</h3>' + (list.length
+    $('#tensions').innerHTML = (list.length
       ? list.map(function (t) { return '<div class="tension"><b>' + t.title + '</b><p>' + t.text + '</p></div>'; }).join('')
       : '<p class="muted">目前的組合沒有特別明顯的張力。這不代表一切都沒問題，只是這幾個維度之間，暫時沒有互相拉扯的訊號。</p>');
 
@@ -460,7 +462,7 @@
     if (s.perceivedFairness <= 4) qs.push('我覺得不公平的地方，是否有具體的依據？有哪些管道可以爭取？');
     if (s.comparisonConcern >= 7) qs.push('我最常比較的對象是誰？這個對象，適合拿來衡量我的生活嗎？');
     qs.push('我現在最想改變的是工作內容、收入條件、生活需求，還是看待差距的方式？');
-    $('#dashQuestions').innerHTML = '<p class="r-title">個人反思問題</p><ul class="ro-q">' + qs.map(function (q) { return '<li>' + q + '</li>'; }).join('') + '</ul>';
+    $('#dashQuestions').innerHTML = '<ul class="ro-q">' + qs.map(function (q) { return '<li>' + q + '</li>'; }).join('') + '</ul>';
 
     $$('.persona-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-persona') === s.currentScenario)); });
   }

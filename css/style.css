@@ -553,3 +553,14 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
   .term { text-decoration: none; }
   .term-card { display: none !important; }
 }
+
+/* ───────── 可收合的提醒框（反思提示） ───────── */
+.fold > summary { font-family: var(--serif); font-weight: 700; font-size: 1rem; list-style: none; cursor: pointer; position: relative; padding-left: 24px; margin: 0; min-height: 28px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "＋"; position: absolute; left: 0; top: 0; color: var(--nourish-d); font-weight: 700; }
+.fold[open] > summary::before { content: "－"; }
+.fold > summary:hover { color: var(--nourish-d); }
+.fold[open] > summary { margin-bottom: .5em; }
+.fold[open] .fold-body { animation: reveal var(--t) var(--ease); }
+.fold-body > :last-child { margin-bottom: 0; }
+.summary-card.fold { align-self: start; }

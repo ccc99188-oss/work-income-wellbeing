@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261213e">
+<link rel="stylesheet" href="css/style.css?v=20261213f">
 </head>
 <body>
 <a class="skip" href="#s01">跳到主要內容</a>
@@ -565,7 +565,10 @@
       <p class="note" id="tryNote" aria-live="polite"></p>
     </div>
 
-    <div class="reflect" id="simReflect" aria-live="polite"></div>
+    <details class="reflect fold">
+      <summary class="r-title">此刻可以思考的方向</summary>
+      <div class="fold-body" id="simReflect" aria-live="polite"></div>
+    </details>
   </div>
   <aside class="takeaway" aria-label="本章重點">
     <p class="tk-label">本章帶走的一句話</p>
@@ -629,9 +632,15 @@
 
   <div class="summary-grid">
     <div class="summary-card" id="sumCard" aria-live="polite"></div>
-    <div class="summary-card" id="tensions" aria-live="polite"></div>
+    <details class="summary-card fold">
+      <summary class="r-title">目前可能值得探索的矛盾</summary>
+      <div class="fold-body" id="tensions" aria-live="polite"></div>
+    </details>
   </div>
-  <div class="reflect" id="dashQuestions"></div>
+  <details class="reflect fold">
+    <summary class="r-title">個人反思問題</summary>
+    <div class="fold-body" id="dashQuestions"></div>
+  </details>
 
   <div class="same-net">
     <h3>淨收益相同，工作樣貌就相同嗎？</h3>
@@ -855,11 +864,11 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
-<script src="js/store.js?v=20261213e"></script>
-<script src="js/content.js?v=20261213e"></script>
-<script src="js/quadrant.js?v=20261213e"></script>
-<script src="js/card.js?v=20261213e"></script>
-<script src="js/main.js?v=20261213e"></script>
-<script src="js/glossary.js?v=20261213e"></script>
+<script src="js/store.js?v=20261213f"></script>
+<script src="js/content.js?v=20261213f"></script>
+<script src="js/quadrant.js?v=20261213f"></script>
+<script src="js/card.js?v=20261213f"></script>
+<script src="js/main.js?v=20261213f"></script>
+<script src="js/glossary.js?v=20261213f"></script>
 </body>
 </html>
