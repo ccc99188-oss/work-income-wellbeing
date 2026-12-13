@@ -130,7 +130,25 @@
     current = null;
   }
 
+  /* 重點短句只在標點後換行：把每個分句包成不可拆開的片段，避免「至／少」「經濟充／足」這類斷詞 */
+  function phraseWrap(el) {
+    Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+      if (node.nodeType !== 3 || !node.data.trim()) return;
+      var parts = node.data.match(/[^，、：；。？！」）]*[，、：；。？！」）]*/g).filter(Boolean);
+      if (parts.length < 2) return;
+      var frag = document.createDocumentFragment();
+      parts.forEach(function (t) {
+        var span = document.createElement('span');
+        span.className = 'phrase';
+        span.textContent = t;
+        frag.appendChild(span);
+      });
+      el.replaceChild(frag, node);
+    });
+  }
+
   function init() {
+    Array.prototype.slice.call(document.querySelectorAll('.tk-text, .ch-q, .pull, .part-sub, .ending-key')).forEach(phraseWrap);
     build();
     var buttons = Array.prototype.slice.call(document.querySelectorAll('.term[data-term]'));
     buttons.forEach(function (b) {

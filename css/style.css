@@ -562,3 +562,11 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
 .fold[open] .fold-body { animation: reveal var(--t) var(--ease); }
 .fold-body > :last-child { margin-bottom: 0; }
 .summary-card.fold { align-self: start; }
+
+/* ───────── 避免最後一行只剩一兩個字 ───────── */
+/* 標題、章節問題與重點短句：各行長度平均 */
+h1, h2, h3, .tk-text, .pull, .flow-step, .part-sub, .ch-q, .ending-key, .more summary, .fold > summary, .tc-title { text-wrap: balance; }
+/* 一般段落：避免最後一行只剩一兩個字 */
+p, li, dd { text-wrap: pretty; }
+/* 重點短句的分句片段（由 js/glossary.js 產生）：片段之間才換行 */
+.phrase { display: inline-block; max-width: 100%; }
