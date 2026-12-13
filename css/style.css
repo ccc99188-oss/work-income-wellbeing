@@ -330,23 +330,7 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
 
 /* ───────── 整合面板 ───────── */
 .personas { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 1.4em 0; }
-.persona-list { display: grid; gap: 8px; }
 @media (min-width: 640px) { .persona-list { grid-template-columns: 1fr 1fr; } }
-.persona-btn { display: flex; align-items: center; gap: 10px; text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: .92rem; cursor: pointer; color: var(--ink); min-height: 48px; line-height: 1.45; }
-.persona-btn:hover { border-color: var(--ink); }
-.persona-btn[aria-pressed="true"] { border-color: var(--ink); background: var(--q1); }
-.persona-btn .ptag { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); font-weight: 700; font-size: .8rem; }
-.persona-btn small { display: block; color: var(--muted-text); font-size: .76rem; }
-.compare-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; font-size: .9rem; }
-.compare-ctl label { display: flex; align-items: center; gap: 8px; flex: 1 1 220px; }
-.compare-ctl select { flex: 1; }
-.compare-table { margin-top: 12px; overflow-x: auto; }
-.compare-table table { width: 100%; border-collapse: collapse; font-size: .86rem; }
-.compare-table th, .compare-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
-.compare-table td.num { text-align: center; font-family: var(--serif); font-weight: 700; }
-.compare-table .same { background: var(--q4); }
-.compare-insights { font-size: .9rem; margin-top: 10px; }
-.compare-insights li { margin-bottom: .3em; }
 .dash { display: grid; gap: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
 @media (min-width: 860px) { .dash { grid-template-columns: 1fr 1.25fr; } }
 .net-box { background: var(--bg); border-radius: 10px; padding: 12px 14px; }
@@ -555,3 +539,14 @@ p, li, dd { text-wrap: pretty; }
 .slider-note { margin: 4px 0 0; font-size: .82rem; color: var(--muted-text); line-height: 1.6; }
 .personas.fold > summary { font-size: 1.05rem; }
 .personas.fold[open] > summary { margin-bottom: .8em; }
+
+/* 第 8 章：虛構案例卡片（唯讀） */
+.case-cards { display: grid; gap: 10px; margin-top: 10px; }
+@media (min-width: 640px) { .case-cards { grid-template-columns: 1fr 1fr; } }
+.case-card { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.case-card h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-family: var(--serif); font-size: .98rem; line-height: 1.5; }
+.case-card .ptag { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--bg); font-family: var(--sans); font-weight: 700; font-size: .78rem; }
+.cc-vals { margin: 0 0 8px; font-size: .78rem; color: var(--muted-text); }
+.case-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: .88rem; }
+.case-card dt { color: var(--muted-text); }
+.case-card dd { margin: 0; }

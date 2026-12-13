@@ -320,58 +320,19 @@
     $('#simMsg').innerHTML = html;
   }
 
-  /* ───────── 第 08 章：虛構案例與比較 ───────── */
-  var personaList = $('#personaList');
-  personaList.innerHTML = C.PERSONAS.map(function (p, i) {
-    var v = p.values;
-    return '<button type="button" class="persona-btn" data-persona="' + p.id + '" aria-pressed="false">' +
-      '<span class="ptag" aria-hidden="true">' + p.tag + '</span><span>情境' + '一二三四五'[i] + '：' + p.name + '（虛構）' +
-      '<small>收穫 ' + v.workGain + '・消耗 ' + v.workCost + '・相對 ' + v.relativeIncome + '・充足 ' + v.incomeSufficiency + '・公平 ' + v.perceivedFairness + '・在意 ' + v.comparisonConcern + '</small></span></button>';
+  /* ───────── 第 08 章：虛構案例（唯讀卡片，不會改動讀者自己的數值） ───────── */
+  $('#caseCards').innerHTML = C.PERSONAS.map(function (p, i) {
+    var v = p.values, net = v.workGain - v.workCost, ry = v.relativeIncome - 5;
+    var wq = calc.quadrant(net, ry), iq = calc.quadrant(v.incomeSufficiency - 5, ry);
+    var ts = C.scenarios(v);
+    return '<article class="case-card">' +
+      '<h4><span class="ptag" aria-hidden="true">' + p.tag + '</span>情境' + '一二三四五'[i] + '：' + esc(p.name) + '（虛構）</h4>' +
+      '<p class="cc-vals">收穫 ' + v.workGain + '・消耗 ' + v.workCost + '・相對 ' + v.relativeIncome + '・充足 ' + v.incomeSufficiency + '・公平 ' + v.perceivedFairness + '・在意 ' + v.comparisonConcern + '</p>' +
+      '<dl><dt>工作位置</dt><dd>' + quadName(C.WORK_QUADRANTS, wq) + '</dd>' +
+      '<dt>收入位置</dt><dd>' + quadName(C.INCOME_QUADRANTS, iq) + '</dd>' +
+      '<dt>主要張力</dt><dd>' + (ts.length ? ts.map(function (t) { return t.title; }).join('／') : '沒有特別明顯的張力') + '</dd></dl>' +
+      '</article>';
   }).join('');
-  personaList.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-persona]');
-    if (!b) return;
-    var p = C.PERSONAS.filter(function (x) { return x.id === b.getAttribute('data-persona'); })[0];
-    var patch = Object.assign({}, p.values, { currentScenario: p.id });
-    store.set(patch, { source: 'persona' });
-    toast('已載入虛構案例：' + p.name);
-    var dash = $('.dash');
-    if (dash) dash.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  });
-  var opts = '<option value="">（未選擇）</option>' + C.PERSONAS.map(function (p) { return '<option value="' + p.id + '">' + p.tag + '｜' + p.name + '</option>'; }).join('');
-  $('#compareA').innerHTML = opts;
-  $('#compareB').innerHTML = opts;
-  var compare = ['', ''];
-  // 重新整理時不要讓瀏覽器自動帶回上次的選擇
-  $('#compareA').setAttribute('autocomplete', 'off');
-  $('#compareB').setAttribute('autocomplete', 'off');
-  $('.personas.fold').addEventListener('toggle', function () { render(store.get()); });
-  $('#compareA').addEventListener('change', function (e) { compare[0] = e.target.value; render(store.get()); });
-  $('#compareB').addEventListener('change', function (e) { compare[1] = e.target.value; render(store.get()); });
-  function personaById(id) { return C.PERSONAS.filter(function (p) { return p.id === id; })[0]; }
-
-  function renderCompare() {
-    var a = personaById(compare[0]), b = personaById(compare[1]);
-    var host = $('#compareTable');
-    if (!a || !b || a === b) {
-      host.innerHTML = (a && b && a === b) ? '<p class="note">請選擇兩個不同的案例。</p>' : '<p class="note">選擇兩個案例後，會在下方兩張小四象限中以菱形標示，並列出差異。</p>';
-      return;
-    }
-    var rows = [['工作非金錢淨收益', a.values.workGain - a.values.workCost, b.values.workGain - b.values.workCost, true]];
-    C.DIMENSIONS.forEach(function (d) { rows.push([d.label, a.values[d.key], b.values[d.key]]); });
-    var html = '<table><thead><tr><th scope="col">維度</th><th scope="col">' + a.tag + '｜' + esc(a.name) + '</th><th scope="col">' + b.tag + '｜' + esc(b.name) + '</th></tr></thead><tbody>' +
-      rows.map(function (r) {
-        var same = r[1] === r[2];
-        return '<tr' + (same ? ' class="same"' : '') + '><th scope="row">' + r[0] + (same ? '（相同）' : '') + '</th><td class="num">' + (r[3] ? fmt(r[1]) : r[1]) + '</td><td class="num">' + (r[3] ? fmt(r[2]) : r[2]) + '</td></tr>';
-      }).join('') + '</tbody></table>';
-    var ins = [];
-    var av = a.values, bv = b.values;
-    if (av.relativeIncome === bv.relativeIncome) ins.push('兩人的相對收入感受相同（' + av.relativeIncome + '），但工作非金錢淨收益分別是 ' + fmt(av.workGain - av.workCost) + ' 與 ' + fmt(bv.workGain - bv.workCost) + '：相同的收入感受，可能對應不同的工作滿足感。');
-    if (av.incomeSufficiency === bv.incomeSufficiency) ins.push('兩人的收入充足感相同（' + av.incomeSufficiency + '），公平感卻是 ' + av.perceivedFairness + ' 與 ' + bv.perceivedFairness + '：相同的充足感，可能對應不同的公平感。');
-    if (Math.abs(av.relativeIncome - bv.relativeIncome) >= 4) ins.push('相對收入感受差距明顯，但收入充足感分別是 ' + av.incomeSufficiency + ' 與 ' + bv.incomeSufficiency + '：賺得比較多，不一定比較夠。');
-    if (!ins.length) ins.push('可以留意：哪些維度相近、哪些差異最大？差異最大的地方，往往也是兩種生活樣貌真正不同之處。');
-    host.innerHTML = html + '<ul class="compare-insights">' + ins.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
-  }
 
   /* ───────── 第 08 章：整合面板 ───────── */
   function levelText(v, kind) {
@@ -398,7 +359,6 @@
       '<dt>收入充足感</dt><dd>' + s.incomeSufficiency + '｜' + levelText(s.incomeSufficiency, 'suff') + '</dd>' +
       '<dt>報酬公平感</dt><dd>' + s.perceivedFairness + '｜' + levelText(s.perceivedFairness, 'fair') + '</dd>' +
       '<dt>比較在意度</dt><dd>' + s.comparisonConcern + '｜' + levelText(s.comparisonConcern, 'concern') + '</dd>' +
-      (s.currentScenario ? '<dt>目前載入</dt><dd>虛構案例：' + esc(personaById(s.currentScenario).name) + '</dd>' : '') +
       '</dl>';
 
     var list = C.scenarios(s);
@@ -417,7 +377,6 @@
     qs.push('我現在最想改變的是工作內容、收入條件、生活需求，還是看待差距的方式？');
     $('#dashQuestions').innerHTML = '<ul class="ro-q">' + qs.map(function (q) { return '<li>' + q + '</li>'; }).join('') + '</ul>';
 
-    $$('.persona-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-persona') === s.currentScenario)); });
   }
 
   /* ───────── 第 09 章：移動路徑圖 ───────── */
@@ -649,23 +608,13 @@
       saved: s.savedPositions.map(function (p) { return [p.gain - p.cost, p.rel - 5, String(p.n)]; })
     });
     chartIncome.update(sx, ry);
-    // 只有在「看看其他人的地圖」展開時，才在小四象限上標出比較中的虛構案例
-    var showCases = $('.personas.fold') ? $('.personas.fold').open : true;
-    var a = showCases ? personaById(compare[0]) : null, b = showCases ? personaById(compare[1]) : null;
-    var pw = [], pi = [];
-    [a, b].forEach(function (p) {
-      if (!p || (a === b && p === b && pw.length)) return;
-      pw.push({ x: p.values.workGain - p.values.workCost, y: p.values.relativeIncome - 5, tag: p.tag });
-      pi.push({ x: p.values.incomeSufficiency - 5, y: p.values.relativeIncome - 5, tag: p.tag });
-    });
-    miniWork.update(net, ry, { personas: pw });
-    miniIncome.update(sx, ry, { personas: pi });
+    miniWork.update(net, ry);
+    miniIncome.update(sx, ry);
     renderWorkReadout(s);
     renderIdeal(s);
     renderSaved(s);
     renderIncomeReadout(s);
     renderSimulator(s);
-    renderCompare();
     renderDash(s);
   }
 
