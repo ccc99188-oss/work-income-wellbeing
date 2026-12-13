@@ -24,6 +24,7 @@ js/content.js         象限說明、虛構案例、情境分析規則、反思�
 js/quadrant.js        四象限 SVG 元件
 js/card.js            個人結果圖卡
 js/main.js            把狀態接到各個互動元件
+js/glossary.js        名詞小卡的內容與開關
 og-image.png          1200 × 630 社群分享封面
 favicon.svg
 apple-touch-icon.png  iPhone／iPad 加入主畫面用的圖示（180 × 180）
@@ -84,9 +85,11 @@ Netlify、Cloudflare Pages、Vercel 等都可以：上傳整個資料夾，不�
 | 初始數值 | `js/store.js` 的 `DEFAULTS` |
 | 顏色 | `css/style.css` 最上方的 `:root` |
 | 搜尋引擎的文章資訊（作者、日期、關鍵字） | `index.html` 開頭的 `application/ld+json` 區塊（改版時可更新 `dateModified`） |
+| 名詞小卡（定義／例子／它不是） | `js/glossary.js` 的 `GLOSSARY`；文中要標記的名詞寫成 `<button type="button" class="term" data-term="代號">名詞</button>` |
+| 四篇的篇名、每章「這一章想回答」與「本章帶走的一句話」 | `index.html` 的 `class="part"`、`class="ch-q"`、`class="takeaway"`；側邊目錄的篇名在 `class="toc-part"` |
 | 分享封面 | 修改 `tools/make_og_image.py` 後執行 `python tools/make_og_image.py` |
 
-修改 CSS 或 JS 後，請把 `index.html` 裡 `style.css?v=…` 與各個 `.js?v=…` 的版本號（目前是 `20261213c`）一起改成新的值，讓回訪的讀者拿到新版、不會用到瀏覽器快取的舊檔。
+修改 CSS 或 JS 後，請把 `index.html` 裡 `style.css?v=…` 與各個 `.js?v=…` 的版本號（目前是 `20261213d`）一起改成新的值，讓回訪的讀者拿到新版、不會用到瀏覽器快取的舊檔。
 
 修改 `DEFAULTS` 的欄位結構後，可把 `js/store.js` 的 `KEY`（`wiw-state-v1`）改成新版本號，避免舊的本機資料干擾。
 
