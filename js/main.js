@@ -282,74 +282,42 @@
     store.set({ referenceGroup: g, relativeIncome: typeof saved === 'number' ? saved : s.relativeIncome }, { manual: true, source: 'group' });
   });
   $('#customRef').addEventListener('input', function (e) { store.set({ customReference: e.target.value.slice(0, 30) }, { source: 'text' }); });
-  // 已經填過實際收入的讀者，回來時直接展開
-  if (store.get().myIncome || store.get().otherIncome) $('#simIncome').open = true;
-  ['myIncome', 'otherIncome'].forEach(function (k) {
-    $('#' + k).addEventListener('input', function (e) {
-      var p = {}; p[k] = e.target.value; store.set(p, { source: 'text' });
-    });
-  });
-  $('#currency').addEventListener('change', function (e) { store.set({ currency: e.target.value }, { source: 'text' }); });
 
   function groupLabel(s, id) {
     if (id === 'custom') return s.customReference ? s.customReference : '自訂比較對象';
     var g = C.REFERENCE_GROUPS.filter(function (x) { return x.id === id; })[0];
     return g ? g.label : id;
   }
+  /* 0–10 的相對收入感受，轉成口語 */
+  function relWord(v) {
+    return v <= 1 ? '遠低於這群人' : v <= 3 ? '比這群人低' : v === 4 ? '比這群人略低' : v === 5 ? '和這群人差不多'
+      : v === 6 ? '比這群人略高' : v <= 8 ? '比這群人高' : '遠高於這群人';
+  }
 
   function renderSimulator(s) {
     $$('input[name=refgroup]').forEach(function (r) { r.checked = r.value === s.referenceGroup; });
     $('#customRefWrap').hidden = s.referenceGroup !== 'custom';
     if (document.activeElement !== $('#customRef')) $('#customRef').value = s.customReference;
-    ['myIncome', 'otherIncome'].forEach(function (k) { if (document.activeElement !== $('#' + k)) $('#' + k).value = s[k]; });
-    $('#currency').value = s.currency;
 
-    var ids = C.REFERENCE_GROUPS.map(function (g) { return g.id; }).filter(function (id) { return typeof s.relativeByGroup[id] === 'number'; });
-    $('#groupStrip').innerHTML = '<p class="gs-title">你對不同比較對象的相對收入感受（中線為「相近」）</p>' +
-      ids.map(function (id) {
-        var v = s.relativeByGroup[id];
-        return '<div class="gs-row' + (id === s.referenceGroup ? ' is-current' : '') + '"><span>' + esc(groupLabel(s, id)) + '</span>' +
-          '<span class="gs-track" aria-hidden="true"><span class="gs-dot" style="left:' + (v * 10) + '%"></span></span><span>' + v + '</span></div>';
-      }).join('') +
-      (ids.length < 2 ? '<p class="note" style="margin:.4em 0 0">切換到其他比較對象並調整感受，這裡會並列顯示。</p>' : '');
-
-    var my = parseFloat(s.myIncome), other = parseFloat(s.otherIncome), calcEl = $('#incomeCalc');
-    if (my > 0 && other > 0) {
-      var PREFIX = { TWD: 'NT$', USD: 'US$', JPY: 'JP¥', HKD: 'HK$', EUR: '€' };
-      var f = { format: function (n) { return (PREFIX[s.currency] || '') + ' ' + Math.round(n).toLocaleString('zh-TW'); } };
-      var diff = other - my, ratio = other / my;
-      var who = diff > 0 ? '比較對象比你多 ' + f.format(diff) : diff < 0 ? '你比比較對象多 ' + f.format(-diff) : '兩者相同';
-      calcEl.innerHTML = '金額差距：' + who + '；比較對象的收入約為你的 <b>' + ratio.toFixed(2) + '</b> 倍。<br><span class="muted">這只是金額上的差距。它會不會帶來不滿，還取決於你是否覺得足夠、差距是否公平，以及你有多在意。</span>';
-    } else {
-      calcEl.innerHTML = '';
-    }
-
-    var lines = C.simulatorReflection(s);
-    $('#simReflect').innerHTML = '<p class="note" style="margin-bottom:.5em">目前比較對象：' + esc(groupLabel(s, s.referenceGroup)) + '</p>' +
-      lines.map(function (l) { return '<p>' + l + '</p>'; }).join('');
-  }
-
-  $$('[data-try]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var s = store.get(), kind = b.getAttribute('data-try'), note = '';
-      if (kind === 'group') {
-        var order = C.REFERENCE_GROUPS.map(function (g) { return g.id; }).filter(function (id) { return id !== 'custom'; });
-        var next = order[(order.indexOf(s.referenceGroup) + 1) % order.length];
-        var saved = s.relativeByGroup[next];
-        store.set({ referenceGroup: next, relativeIncome: typeof saved === 'number' ? saved : s.relativeIncome }, { manual: true, source: 'group' });
-        note = '已切換比較對象為「' + groupLabel(s, next) + '」。你的收入、充足感與公平感都沒有改變。如果你對這個群體的感受不同，請調整「相對收入感受」滑桿，觀察位置的變化。';
-      } else if (kind === 'fair') {
-        store.set({ perceivedFairness: 2 }, { manual: true });
-        note = '收入充足感維持 ' + s.incomeSufficiency + '，公平感降到 2。生活資源沒有改變，但下方的反思方向可能已經不同。';
-      } else {
-        store.set({ relativeIncome: 3, incomeSufficiency: 8, perceivedFairness: 7, comparisonConcern: 2 }, { manual: true });
-        note = '示範數值：相對收入感受 3、收入充足感 8、公平感 7、在意程度 2。相對偏低，但生活足夠、也接受差距。';
-      }
-      $('#tryNote').textContent = note;
-      // 試用情境時展開「此刻可以思考的方向」，讓讀者看到反思的變化
-      $('#simReflect').closest('details').open = true;
+    var cur = s.referenceGroup, v = s.relativeIncome;
+    // 找一個先前設定過、而且感受差最多的其他比較對象，用來對照
+    var other = null;
+    Object.keys(s.relativeByGroup).forEach(function (id) {
+      var ov = s.relativeByGroup[id];
+      if (id === cur || typeof ov !== 'number') return;
+      if (!other || Math.abs(ov - v) > Math.abs(other.v - v)) other = { id: id, v: ov };
     });
-  });
+    var html = '<p>和「' + esc(groupLabel(s, cur)) + '」相比，你覺得自己的收入<b>' + relWord(v) + '</b>（' + v + '）。</p>';
+    if (other && other.v !== v) {
+      html += '<p>換成「' + esc(groupLabel(s, other.id)) + '」，你覺得自己的收入<b>' + relWord(other.v) + '</b>（' + other.v + '）。</p>' +
+        '<p class="sim-key">你的收入和生活都沒有改變，改變的只有比較的對象。</p>';
+    } else if (other) {
+      html += '<p>和「' + esc(groupLabel(s, other.id)) + '」相比時，你的感受也一樣。換一個差距更大的比較對象試試看。</p>';
+    } else {
+      html += '<p class="muted">換一個比較對象，再調整滑桿，看看感受會不會不同。</p>';
+    }
+    $('#simMsg').innerHTML = html;
+  }
 
   /* ───────── 第 08 章：虛構案例與比較 ───────── */
   var personaList = $('#personaList');

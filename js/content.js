@@ -131,19 +131,6 @@
   }
 
   /* 社會比較模擬器的反思文字 */
-  function simulatorReflection(s) {
-    var lines = [];
-    var suff = s.incomeSufficiency, rel = s.relativeIncome, fair = s.perceivedFairness, concern = s.comparisonConcern;
-    if (suff >= 6 && rel <= 4) lines.push('你目前認為生活資源已經足夠，但相對收入感受偏低。可以進一步思考，自己在意的是生活需求、社會地位，還是報酬是否公平？');
-    if (suff >= 6 && fair <= 4) lines.push('收入充足感不低，但公平感偏低。即使生活沒有匱乏，覺得付出沒有被合理回報，仍然可能帶來不滿。這不一定是不知足。');
-    if (rel <= 4 && suff >= 6 && fair >= 6 && concern <= 4) lines.push('相對收入偏低，但生活足夠、也接受目前的差距。這樣的組合，可能讓原本的滿足感維持下來。');
-    if (rel >= 6 && suff <= 4) lines.push('你覺得自己比比較對象賺得多，卻仍感到不夠。可以思考「不夠」是來自實際需求，還是隨著比較對象一起升高的期待。');
-    if (suff <= 4 && rel <= 4) lines.push('收入充足感與相對收入感受都偏低。此時經濟上的壓力是真實的，值得優先面對，而不只是調整心態。');
-    if (concern >= 7) lines.push('你對社會比較的在意程度偏高。可以留意：比較讓你更清楚想要什麼，還是讓你忘了原本已經擁有什麼？');
-    if (!lines.length) lines.push('目前的組合沒有特別明顯的張力。可以試著切換比較對象，或調整公平感，觀察自己的感受是否會跟著改變。');
-    return lines;
-  }
-
   App.content = {
     WORK_QUADRANTS: WORK_QUADRANTS,
     INCOME_QUADRANTS: INCOME_QUADRANTS,
@@ -154,7 +141,6 @@
     DIMENSIONS: DIMENSIONS,
     scenarios: scenarios,
     cardLine: cardLine,
-    simulatorReflection: simulatorReflection,
     SITE_NAME: '工作、收入與幸福感｜Work, Income & Well-being'
   };
 })();

@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261213j">
+<link rel="stylesheet" href="css/style.css?v=20261213l">
 </head>
 <body>
 <a class="skip" href="#s01">跳到主要內容</a>
@@ -517,7 +517,7 @@
   <!-- 社會比較模擬器 -->
   <div class="sim" id="simulator">
     <h3 class="tool-title">社會比較模擬器</h3>
-    <p>選擇一個比較對象，再調整你對這個群體的相對收入感受。切換比較對象時，你的收入沒有改變，但感受可能不同。每個比較對象的感受會分別記住。</p>
+    <p>選一個比較對象，再用滑桿標出：和這群人相比，你覺得自己的收入偏高還是偏低。然後換一個比較對象試試看。每個比較對象的感受會分別記住。</p>
 
     <fieldset class="ref-groups">
       <legend>比較對象</legend>
@@ -527,52 +527,11 @@
         <input type="text" id="customRef" maxlength="30" placeholder="例如：大學同學">
       </label>
     </fieldset>
-    <p class="note">本工具不會假設任何群體的實際收入分布，也不會產生沒有來源的薪資資料。</p>
 
-    <div class="sim-grid">
-      <div>
-        <div class="slider" data-slider="relativeIncome" data-label="對這個比較對象的相對收入感受"></div>
-        <div class="slider" data-slider="incomeSufficiency"></div>
-        <div class="slider" data-slider="perceivedFairness"></div>
-        <div class="slider" data-slider="comparisonConcern" data-label="對收入差距的在意程度"></div>
-      </div>
-      <div>
-        <div class="group-strip" id="groupStrip" aria-live="polite"></div>
-        <details class="more sim-income" id="simIncome">
-        <summary>輸入實際收入（選填）</summary>
-        <fieldset class="income-inputs">
-          <legend>實際收入（選填，只在你的瀏覽器中計算）</legend>
-          <label>幣別
-            <select id="currency">
-              <option value="TWD">新台幣 TWD</option>
-              <option value="USD">美元 USD</option>
-              <option value="JPY">日圓 JPY</option>
-              <option value="HKD">港幣 HKD</option>
-              <option value="EUR">歐元 EUR</option>
-            </select>
-          </label>
-          <label>自己的年收入<input type="number" inputmode="numeric" min="0" id="myIncome" placeholder="選填"></label>
-          <label>比較對象的年收入<input type="number" inputmode="numeric" min="0" id="otherIncome" placeholder="選填"></label>
-          <p class="income-calc" id="incomeCalc" aria-live="polite"></p>
-        </fieldset>
-        </details>
-      </div>
-    </div>
+    <div class="slider" data-slider="relativeIncome" data-label="和這個比較對象相比，我的收入感覺"></div>
 
-    <div class="sim-try">
-      <p class="panel-title">試試看這三種情境</p>
-      <div class="try-list">
-        <button type="button" class="btn btn-small" data-try="group">只改變比較對象</button>
-        <button type="button" class="btn btn-small" data-try="fair">充足感不變，公平感下降</button>
-        <button type="button" class="btn btn-small" data-try="accept">相對偏低，但足夠且接受</button>
-      </div>
-      <p class="note" id="tryNote" aria-live="polite"></p>
-    </div>
-
-    <details class="reflect fold">
-      <summary class="r-title">此刻可以思考的方向</summary>
-      <div class="fold-body" id="simReflect" aria-live="polite"></div>
-    </details>
+    <div class="sim-msg" id="simMsg" aria-live="polite"></div>
+    <p class="note">本工具不會假設任何群體的實際收入，也不會產生沒有來源的薪資資料。</p>
   </div>
   <aside class="takeaway" aria-label="本章重點">
     <p class="tk-label">本章帶走的一句話</p>
@@ -868,11 +827,11 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
-<script src="js/store.js?v=20261213j"></script>
-<script src="js/content.js?v=20261213j"></script>
-<script src="js/quadrant.js?v=20261213j"></script>
-<script src="js/card.js?v=20261213j"></script>
-<script src="js/main.js?v=20261213j"></script>
-<script src="js/glossary.js?v=20261213j"></script>
+<script src="js/store.js?v=20261213l"></script>
+<script src="js/content.js?v=20261213l"></script>
+<script src="js/quadrant.js?v=20261213l"></script>
+<script src="js/card.js?v=20261213l"></script>
+<script src="js/main.js?v=20261213l"></script>
+<script src="js/glossary.js?v=20261213l"></script>
 </body>
 </html>

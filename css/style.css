@@ -168,9 +168,6 @@ figure { margin: 0; }
 .more-group-body { padding: 0 0 12px 22px; }
 .more-group[open] .more-group-body { animation: reveal var(--t) var(--ease); }
 .more-group-body .more:last-of-type { border-bottom: 0; }
-/* 模擬器的實際收入欄位（選填）預設收合 */
-.sim-income { margin-top: 14px; border-bottom: 1px solid var(--line); }
-.sim-income .income-inputs { margin: 0 0 14px; }
 @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .refs ul { padding-left: 1.1em; }
 .refs li { margin-bottom: .7em; font-size: .88rem; line-height: 1.65; overflow-wrap: anywhere; }
@@ -258,7 +255,7 @@ figure { margin: 0; }
 
 /* ───────── 互動工具 ───────── */
 .tool { display: grid; gap: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 1.4em 0; }
-@media (min-width: 860px) { .tool { grid-template-columns: 1fr 1.1fr; align-items: start; } .chapter:has(.tool), .chapter:has(.dash), .chapter:has(.sim) { max-width: 920px; } }
+@media (min-width: 860px) { .tool { grid-template-columns: 1fr 1.1fr; align-items: start; } .chapter:has(.tool), .chapter:has(.dash) { max-width: 920px; } }
 .tool-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
 .panel-title { font-family: var(--serif); font-weight: 700; margin: 12px 0 8px; font-size: .98rem; }
 .ideal-panel { border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 4px; }
@@ -325,20 +322,6 @@ legend { font-weight: 700; font-size: .95rem; margin-bottom: 8px; padding: 0; }
 .custom-ref { display: block; margin-top: 10px; font-size: .9rem; }
 input[type=text], input[type=number], select, textarea { font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; min-height: 44px; }
 textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
-.sim-grid { display: grid; gap: 18px; margin-top: 10px; }
-@media (min-width: 760px) { .sim-grid { grid-template-columns: 1fr 1fr; } }
-.income-inputs label { display: block; font-size: .9rem; margin-bottom: 8px; }
-.income-calc { font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; margin: 6px 0 0; }
-.income-calc:empty { display: none; }
-.group-strip { background: var(--bg); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
-.gs-title { font-size: .86rem; color: var(--muted-text); margin-bottom: 6px; }
-.gs-row { display: grid; grid-template-columns: 7.5em 1fr 1.6em; gap: 8px; align-items: center; font-size: .82rem; line-height: 1.4; padding: 3px 0; }
-.gs-row.is-current { font-weight: 700; }
-.gs-track { position: relative; height: 8px; border-radius: 4px; background: #E3DED2; }
-.gs-track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
-.gs-dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--compare-d); }
-.sim-try { margin-top: 10px; }
-.try-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .reflect { background: var(--bg); border-left: 3px solid var(--compare); border-radius: 0 10px 10px 0; padding: 14px 16px; margin-top: 16px; }
 .reflect p:last-child, .reflect ul:last-child { margin-bottom: 0; }
 .reflect .r-title { font-family: var(--serif); font-weight: 700; margin-bottom: .4em; }
@@ -478,7 +461,6 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
   .viz-card, .tool, .dash, .sim, .personas, .readout, .case { padding: 14px; }
   .readout .ro-stats { gap: 6px; }
   .ro-stat .v { font-size: 1.1rem; }
-  .gs-row { grid-template-columns: 6.2em 1fr 1.4em; }
 }
 
 /* ───────── 減少動態 ───────── */
@@ -492,7 +474,7 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
 @media print {
   @page { margin: 18mm 16mm; }
   body { background: #fff; color: #222; font-size: 11pt; }
-  .topbar, .toc-side, .share, .tool-actions, .notes-actions, .skip, .toast, .mini-toggle, .case-toggle, .try-list, dialog { display: none !important; }
+  .topbar, .toc-side, .share, .tool-actions, .notes-actions, .skip, .toast, .mini-toggle, .case-toggle, dialog { display: none !important; }
   .more-body, .more-group-body { display: block !important; }
   .chapter { break-inside: auto; }
   h2, h3 { break-after: avoid; }
@@ -570,3 +552,11 @@ h1, h2, h3, .tk-text, .pull, .flow-step, .part-sub, .ch-q, .ending-key, .more su
 p, li, dd { text-wrap: pretty; }
 /* 重點短句的分句片段（由 js/glossary.js 產生）：片段之間才換行 */
 .phrase { display: inline-block; max-width: 100%; }
+
+/* 社會比較模擬器（簡化版） */
+.sim .slider { margin-top: 18px; }
+.sim-msg { margin-top: 14px; padding: 14px 16px; border-left: 3px solid var(--compare); background: var(--bg); border-radius: 0 10px 10px 0; }
+.sim-msg p { margin: 0 0 .4em; }
+.sim-msg p:last-child { margin-bottom: 0; }
+.sim-key { font-family: var(--serif); font-weight: 700; margin-top: .6em !important; }
+.sim-msg + .note { margin: 10px 0 0; }

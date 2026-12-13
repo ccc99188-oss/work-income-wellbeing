@@ -77,7 +77,7 @@ Netlify、Cloudflare Pages、Vercel 等都可以：上傳整個資料夾，不�
 | 四象限的名稱、說明、優勢、風險、問題 | `js/content.js` 的 `WORK_QUADRANTS`、`INCOME_QUADRANTS` |
 | 虛構示範人物與數值 | `js/content.js` 的 `PERSONAS` |
 | 整合面板的情境分析規則（A–F） | `js/content.js` 的 `scenarios()` |
-| 社會比較模擬器的反思文字 | `js/content.js` 的 `simulatorReflection()` |
+| 社會比較模擬器的說明文字 | `js/main.js` 的 `renderSimulator()`、`relWord()` |
 | 比較對象選項 | `js/content.js` 的 `REFERENCE_GROUPS` |
 | 滑桿名稱與兩端說明 | `js/main.js` 的 `SLIDERS` |
 | 思考筆記的 8 個問題 | `js/main.js` 的 `NOTE_Q` |
@@ -89,7 +89,7 @@ Netlify、Cloudflare Pages、Vercel 等都可以：上傳整個資料夾，不�
 | 四篇的篇名、每章「這一章想回答」與「本章帶走的一句話」 | `index.html` 的 `class="part"`、`class="ch-q"`、`class="takeaway"`；側邊目錄的篇名在 `class="toc-part"` |
 | 分享封面 | 修改 `tools/make_og_image.py` 後執行 `python tools/make_og_image.py` |
 
-修改 CSS 或 JS 後，請把 `index.html` 裡 `style.css?v=…` 與各個 `.js?v=…` 的版本號（目前是 `20261213j`）一起改成新的值，讓回訪的讀者拿到新版、不會用到瀏覽器快取的舊檔。
+修改 CSS 或 JS 後，請把 `index.html` 裡 `style.css?v=…` 與各個 `.js?v=…` 的版本號（目前是 `20261213l`）一起改成新的值，讓回訪的讀者拿到新版、不會用到瀏覽器快取的舊檔。
 
 修改 `DEFAULTS` 的欄位結構後，可把 `js/store.js` 的 `KEY`（`wiw-state-v1`）改成新版本號，避免舊的本機資料干擾。
 
