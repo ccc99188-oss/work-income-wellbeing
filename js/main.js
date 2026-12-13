@@ -158,6 +158,18 @@
   var chartIncome = App.Quadrant.create($('#chartIncome'), { kind: 'income', interactive: true, title: '收入心理感受四象限', onMove: applyIncomeXY });
   var miniWork = App.Quadrant.create($('#miniWork'), { kind: 'work', interactive: true, compact: true, title: '整合面板：工作四象限', onMove: applyWorkXY });
   var miniIncome = App.Quadrant.create($('#miniIncome'), { kind: 'income', interactive: true, compact: true, title: '整合面板：收入四象限', onMove: applyIncomeXY });
+  /* 手機上兩張小四象限改為切換顯示 */
+  $$('[data-mini]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-mini');
+      $('#miniCharts').setAttribute('data-show', k);
+      $$('[data-mini]').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  });
 
   /* ───────── 第 04 章：讀數、理想工作、記錄位置 ───────── */
   var GENERIC_Q = ['如果只能調整一件事，我會先改變收穫、消耗，還是比較對象？', '這個位置是暫時的，還是已經持續一段時間？'];
@@ -284,6 +296,8 @@
     store.set({ referenceGroup: g, relativeIncome: typeof saved === 'number' ? saved : s.relativeIncome }, { manual: true, source: 'group' });
   });
   $('#customRef').addEventListener('input', function (e) { store.set({ customReference: e.target.value.slice(0, 30) }, { source: 'text' }); });
+  // 已經填過實際收入的讀者，回來時直接展開
+  if (store.get().myIncome || store.get().otherIncome) $('#simIncome').open = true;
   ['myIncome', 'otherIncome'].forEach(function (k) {
     $('#' + k).addEventListener('input', function (e) {
       var p = {}; p[k] = e.target.value; store.set(p, { source: 'text' });
@@ -534,6 +548,29 @@
       $('#noteStatus').textContent = '已儲存於本機瀏覽器（' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + '）';
     }, 400);
   });
+
+  /* 列印筆記／存成 PDF：只印出問題與回答，不印整篇文章 */
+  function escHtml(t) {
+    return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  $('#printNotes').addEventListener('click', function () {
+    var notes = store.get().reflectionNotes || {};
+    var d = new Date();
+    var date = d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+    $('#printSheet').innerHTML =
+      '<p class="ps-site">Work, Income &amp; Well-being</p>' +
+      '<h1 class="ps-title">我的思考筆記</h1>' +
+      '<p class="ps-sub">喜歡的工作、足夠的收入，就能讓人滿足嗎？｜' + date + '</p>' +
+      '<ol class="ps-list">' + NOTE_Q.map(function (q, i) {
+        var a = (notes[i + 1] || '').trim();
+        return '<li><p class="ps-q">' + escHtml(q) + '</p>' +
+          (a ? '<p class="ps-a">' + escHtml(a) + '</p>' : '<p class="ps-a ps-empty">（尚未填寫）</p>') + '</li>';
+      }).join('') + '</ol>' +
+      '<p class="ps-foot">' + escHtml(siteUrl()) + '</p>';
+    document.body.classList.add('printing-notes');
+    window.print();
+  });
+  window.addEventListener('afterprint', function () { document.body.classList.remove('printing-notes'); });
 
   /* 再次確認對話框 */
   var confirmDlg = $('#confirmDialog'), confirmAction = null;

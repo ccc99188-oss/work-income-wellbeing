@@ -83,9 +83,10 @@ Netlify、Cloudflare Pages、Vercel 等都可以：上傳整個資料夾，不�
 | 移動路徑與說明 | `js/main.js` 的 `PATHS` |
 | 初始數值 | `js/store.js` 的 `DEFAULTS` |
 | 顏色 | `css/style.css` 最上方的 `:root` |
+| 搜尋引擎的文章資訊（作者、日期、關鍵字） | `index.html` 開頭的 `application/ld+json` 區塊（改版時可更新 `dateModified`） |
 | 分享封面 | 修改 `tools/make_og_image.py` 後執行 `python tools/make_og_image.py` |
 
-修改 CSS 或 JS 後，請把 `index.html` 裡 `style.css?v=…` 與各個 `.js?v=…` 的版本號（目前是日期，例如 `20261213`）一起改成新的值，讓回訪的讀者拿到新版、不會用到瀏覽器快取的舊檔。
+修改 CSS 或 JS 後，請把 `index.html` 裡 `style.css?v=…` 與各個 `.js?v=…` 的版本號（目前是 `20261213b`）一起改成新的值，讓回訪的讀者拿到新版、不會用到瀏覽器快取的舊檔。
 
 修改 `DEFAULTS` 的欄位結構後，可把 `js/store.js` 的 `KEY`（`wiw-state-v1`）改成新版本號，避免舊的本機資料干擾。
 
