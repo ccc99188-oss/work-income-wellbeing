@@ -56,7 +56,7 @@ mark { background: none; color: inherit; padding: 0 .1em; }
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
 .progress span { display: block; height: 100%; width: 0; background: var(--nourish); }
 .topbar-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; padding: 8px 18px; }
-.brand { font-family: var(--serif); font-size: .9rem; color: var(--muted-text); text-decoration: none; letter-spacing: .06em; }
+.brand { font-family: var(--serif); font-size: .9rem; color: var(--muted-text); text-decoration: none; letter-spacing: .06em; display: inline-block; padding: 7px 0; }
 .toc-toggle { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: .9rem; padding: 6px 14px; min-height: 40px; border-radius: 999px; cursor: pointer; }
 .toc-mobile { max-height: 70vh; overflow-y: auto; padding: 4px 18px 16px; border-top: 1px solid var(--line); }
 .toc-mobile ol { list-style: none; margin: 0 auto; padding: 0; max-width: 680px; }
@@ -166,6 +166,8 @@ figure { margin: 0; }
 @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .refs ul { padding-left: 1.1em; }
 .refs li { margin-bottom: .7em; font-size: .88rem; line-height: 1.65; overflow-wrap: anywhere; }
+.refs li a { display: inline-block; padding: 6px 0; }
+.noscript { margin: 0; padding: 12px 18px; background: var(--q2, #E8DDBF); color: var(--ink); font-size: .92rem; text-align: center; }
 
 /* ───────── 滑桿 ───────── */
 .slider { margin: 0 0 18px; }

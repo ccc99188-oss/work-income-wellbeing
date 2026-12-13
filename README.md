@@ -26,6 +26,7 @@ js/card.js            個人結果圖卡
 js/main.js            把狀態接到各個互動元件
 og-image.png          1200 × 630 社群分享封面
 favicon.svg
+apple-touch-icon.png  iPhone／iPad 加入主畫面用的圖示（180 × 180）
 tools/make_og_image.py  重新產生 og-image.png（需要 Python + Pillow）
 ```
 
@@ -83,6 +84,8 @@ Netlify、Cloudflare Pages、Vercel 等都可以：上傳整個資料夾，不�
 | 初始數值 | `js/store.js` 的 `DEFAULTS` |
 | 顏色 | `css/style.css` 最上方的 `:root` |
 | 分享封面 | 修改 `tools/make_og_image.py` 後執行 `python tools/make_og_image.py` |
+
+修改 CSS 或 JS 後，請把 `index.html` 裡 `style.css?v=…` 與各個 `.js?v=…` 的版本號（目前是日期，例如 `20261213`）一起改成新的值，讓回訪的讀者拿到新版、不會用到瀏覽器快取的舊檔。
 
 修改 `DEFAULTS` 的欄位結構後，可把 `js/store.js` 的 `KEY`（`wiw-state-v1`）改成新版本號，避免舊的本機資料干擾。
 
