@@ -5,7 +5,6 @@
   var store = App.store, calc = App.calc, C = App.content;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
@@ -269,19 +268,6 @@
       $('#caseFeel').style.setProperty('--v', after ? '.35' : '.75');
       $('#caseFeelText').textContent = after ? '好像沒那麼滿意了' : '還算滿意';
     });
-  });
-  var flowTimers = [];
-  $('#flowPlay').addEventListener('click', function () {
-    var flow = $('#flow');
-    var steps = $$('[data-step]', flow);
-    flowTimers.forEach(clearTimeout);
-    if (reduceMotion) { flow.classList.remove('is-playing'); return; }
-    steps.forEach(function (st) { st.classList.remove('is-lit'); });
-    flow.classList.add('is-playing');
-    steps.forEach(function (st, i) {
-      flowTimers.push(setTimeout(function () { st.classList.add('is-lit'); }, 300 + i * 750));
-    });
-    flowTimers.push(setTimeout(function () { flow.classList.remove('is-playing'); }, 300 + steps.length * 750 + 1200));
   });
 
   /* ───────── 社會比較模擬器 ───────── */

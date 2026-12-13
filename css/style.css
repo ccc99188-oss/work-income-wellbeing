@@ -309,8 +309,6 @@ figure { margin: 0; }
 .flow-path p:last-child { margin: 0; }
 .path-a { background: var(--q1); }
 .path-b { background: var(--q3); }
-.flow.is-playing .flow-step, .flow.is-playing .flow-fork { opacity: .18; transform: translateY(6px); }
-.flow.is-playing .is-lit { opacity: 1; transform: none; }
 
 /* ───────── 模擬器 ───────── */
 .sim { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 2.4em 0 1em; }
@@ -494,7 +492,7 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
 @media print {
   @page { margin: 18mm 16mm; }
   body { background: #fff; color: #222; font-size: 11pt; }
-  .topbar, .toc-side, .share, .tool-actions, .notes-actions, .skip, .toast, .mini-toggle, .case-toggle, .try-list, #flowPlay, dialog { display: none !important; }
+  .topbar, .toc-side, .share, .tool-actions, .notes-actions, .skip, .toast, .mini-toggle, .case-toggle, .try-list, dialog { display: none !important; }
   .more-body, .more-group-body { display: block !important; }
   .chapter { break-inside: auto; }
   h2, h3 { break-after: avoid; }
