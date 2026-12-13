@@ -106,8 +106,9 @@
     /* 圖層：已記錄位置、比較案例、理想位置、目前位置 */
     var savedG = el('g', { class: 'q-saved', 'aria-hidden': 'true' }, svg);
     var personaG = el('g', { class: 'q-personas', 'aria-hidden': 'true' }, svg);
-    var idealLine = el('line', { class: 'q-ideal-line', 'aria-hidden': 'true' }, svg);
-    var idealG = el('g', { class: 'q-dot q-ideal', 'aria-hidden': 'true' }, svg);
+    // 理想位置預設隱藏，只有開啟「理想位置」比較時才顯示
+    var idealLine = el('line', { class: 'q-ideal-line', 'aria-hidden': 'true', style: 'display:none' }, svg);
+    var idealG = el('g', { class: 'q-dot q-ideal', 'aria-hidden': 'true', style: 'display:none' }, svg);
     el('circle', { r: 9 }, idealG);
     text(idealG, 0, -15, '理想', 'q-dotlab', { 'text-anchor': 'middle' });
 
