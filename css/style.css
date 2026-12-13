@@ -560,3 +560,4 @@ p, li, dd { text-wrap: pretty; }
 .sim-msg p:last-child { margin-bottom: 0; }
 .sim-key { font-family: var(--serif); font-weight: 700; margin-top: .6em !important; }
 .sim-msg + .note { margin: 10px 0 0; }
+.sim.fold > summary { font-size: 1.15rem; margin: 0; }

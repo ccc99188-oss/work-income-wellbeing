@@ -148,7 +148,7 @@
   }
 
   function init() {
-    Array.prototype.slice.call(document.querySelectorAll('.tk-text, .ch-q, .pull, .part-sub, .ending-key')).forEach(phraseWrap);
+    Array.prototype.slice.call(document.querySelectorAll('.tk-text, .ch-q, .pull, .part-sub, .ending-key, .more > summary, .fold > summary')).forEach(phraseWrap);
     build();
     var buttons = Array.prototype.slice.call(document.querySelectorAll('.term[data-term]'));
     buttons.forEach(function (b) {
