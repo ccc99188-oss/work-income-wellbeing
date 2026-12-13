@@ -20,7 +20,7 @@
 index.html            內容與版面（所有章節文字都在這裡）
 css/style.css         樣式與色彩變數
 js/store.js           全域狀態、本機儲存、象限判斷
-js/content.js         象限說明、虛構案例、情境分析規則、反思文字
+js/content.js         象限說明、虛構案例、情境分析（張力）規則
 js/quadrant.js        四象限 SVG 元件
 js/card.js            個人結果圖卡
 js/main.js            把狀態接到各個互動元件
