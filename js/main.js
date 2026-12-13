@@ -342,6 +342,10 @@
   $('#compareA').innerHTML = opts;
   $('#compareB').innerHTML = opts;
   var compare = ['', ''];
+  // 重新整理時不要讓瀏覽器自動帶回上次的選擇
+  $('#compareA').setAttribute('autocomplete', 'off');
+  $('#compareB').setAttribute('autocomplete', 'off');
+  $('.personas.fold').addEventListener('toggle', function () { render(store.get()); });
   $('#compareA').addEventListener('change', function (e) { compare[0] = e.target.value; render(store.get()); });
   $('#compareB').addEventListener('change', function (e) { compare[1] = e.target.value; render(store.get()); });
   function personaById(id) { return C.PERSONAS.filter(function (p) { return p.id === id; })[0]; }
@@ -645,7 +649,9 @@
       saved: s.savedPositions.map(function (p) { return [p.gain - p.cost, p.rel - 5, String(p.n)]; })
     });
     chartIncome.update(sx, ry);
-    var a = personaById(compare[0]), b = personaById(compare[1]);
+    // 只有在「看看其他人的地圖」展開時，才在小四象限上標出比較中的虛構案例
+    var showCases = $('.personas.fold') ? $('.personas.fold').open : true;
+    var a = showCases ? personaById(compare[0]) : null, b = showCases ? personaById(compare[1]) : null;
     var pw = [], pi = [];
     [a, b].forEach(function (p) {
       if (!p || (a === b && p === b && pw.length)) return;
