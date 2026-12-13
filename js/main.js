@@ -51,7 +51,8 @@
     box.innerHTML =
       '<div class="slider-head"><label for="' + id + '">' + esc(label) + '</label><output for="' + id + '" aria-hidden="true"></output></div>' +
       '<input type="range" id="' + id + '" min="0" max="10" step="1">' +
-      '<div class="slider-ends" aria-hidden="true">' + base.ends.map(function (e) { return '<span>' + esc(e) + '</span>'; }).join('') + '</div>';
+      '<div class="slider-ends" aria-hidden="true">' + base.ends.map(function (e) { return '<span>' + esc(e) + '</span>'; }).join('') + '</div>' +
+      (box.getAttribute('data-note') ? '<p class="slider-note">' + esc(box.getAttribute('data-note')) + '</p>' : '');
     var input = $('input', box);
     var out = $('output', box);
     input.addEventListener('input', function () {
@@ -334,6 +335,8 @@
     var patch = Object.assign({}, p.values, { currentScenario: p.id });
     store.set(patch, { source: 'persona' });
     toast('已載入虛構案例：' + p.name);
+    var dash = $('.dash');
+    if (dash) dash.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
   var opts = '<option value="">（未選擇）</option>' + C.PERSONAS.map(function (p) { return '<option value="' + p.id + '">' + p.tag + '｜' + p.name + '</option>'; }).join('');
   $('#compareA').innerHTML = opts;
@@ -384,15 +387,6 @@
       '<div class="nb-track" aria-hidden="true"><span class="nb-fill" style="left:' + (net >= 0 ? 50 : 50 - pct) + '%;width:' + pct + '%;background:' + (net >= 0 ? 'var(--nourish)' : 'var(--drain)') + '"></span></div>' +
       '<div class="nb-ends"><span>−10 消耗大於收穫</span><span>+10 收穫大於消耗</span></div>';
 
-    $('#bars').innerHTML = C.DIMENSIONS.map(function (d) {
-      var v = s[d.key];
-      return '<div class="br"><div class="br-head"><span>' + d.label + '</span><b>' + v + '</b></div>' +
-        '<div class="br-track"><div class="br-fill ' + d.tone + '" style="width:' + (v * 10) + '%"></div></div>' +
-        '<div class="br-ends"><span>0 ' + d.low + '</span><span>10 ' + d.high + '</span></div>' +
-        (d.note ? '<div class="br-note">' + d.note + '</div>' : '') + '</div>';
-    }).join('');
-    $('#bars').setAttribute('aria-label', '六個維度：' + C.DIMENSIONS.map(function (d) { return d.label + ' ' + s[d.key] + ' 分'; }).join('，'));
-
     var wq = calc.quadrant(net, calc.relY(s)), iq = calc.quadrant(calc.suffX(s), calc.relY(s));
     $('#sumCard').innerHTML = '<h3>摘要</h3><dl>' +
       '<dt>工作位置</dt><dd>' + quadName(C.WORK_QUADRANTS, wq) + '</dd>' +
@@ -404,6 +398,7 @@
       '</dl>';
 
     var list = C.scenarios(s);
+    $('#tensionsTitle').textContent = '目前的張力：' + (list.length ? list.map(function (t) { return t.title; }).join('／') : '沒有特別明顯的張力');
     $('#tensions').innerHTML = (list.length
       ? list.map(function (t) { return '<div class="tension"><b>' + t.title + '</b><p>' + t.text + '</p></div>'; }).join('')
       : '<p class="muted">目前的組合沒有特別明顯的張力。這不代表一切都沒問題，只是這幾個維度之間，暫時沒有互相拉扯的訊號。</p>');

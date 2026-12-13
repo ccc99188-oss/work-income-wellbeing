@@ -367,18 +367,6 @@ textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
   .mini-charts figcaption { display: none; }
 }
 .mini-charts figcaption { text-align: center; font-family: var(--serif); font-size: .88rem; margin-bottom: 4px; }
-.bars { display: grid; gap: 10px; }
-.br { display: grid; grid-template-columns: 1fr; gap: 2px; }
-.br-head { display: flex; justify-content: space-between; font-size: .88rem; }
-.br-head b { font-family: var(--serif); }
-.br-track { height: 10px; border-radius: 5px; background: #E8E3D7; overflow: hidden; }
-.br-fill { height: 100%; border-radius: 5px; transition: width var(--t) var(--ease); }
-.br-fill.nourish { background: var(--nourish); }
-.br-fill.drain { background: var(--drain); }
-.br-fill.money { background: var(--money); }
-.br-fill.compare { background: var(--compare); }
-.br-ends { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted-text); line-height: 1.4; }
-.br-note { font-size: .74rem; color: var(--drain-d); line-height: 1.5; }
 .summary-grid { display: grid; gap: 14px; margin: 18px 0 0; }
 @media (min-width: 760px) { .summary-grid { grid-template-columns: 1fr 1fr; } }
 .summary-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
@@ -562,3 +550,8 @@ p, li, dd { text-wrap: pretty; }
 .sim-msg + .note { margin: 10px 0 0; }
 .sim.fold > summary { font-size: 1.15rem; margin: 0; }
 .same-net.fold > summary { font-size: 1.15rem; padding-top: 2px; }
+
+/* 第 8 章：滑桿下的說明、虛構案例收合 */
+.slider-note { margin: 4px 0 0; font-size: .82rem; color: var(--muted-text); line-height: 1.6; }
+.personas.fold > summary { font-size: 1.05rem; }
+.personas.fold[open] > summary { margin-bottom: .8em; }

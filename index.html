@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261213p">
+<link rel="stylesheet" href="css/style.css?v=20261213q">
 </head>
 <body>
 <a class="skip" href="#s01">跳到主要內容</a>
@@ -554,29 +554,15 @@
   <p class="ch-q"><span class="ch-q-label">這一章想回答</span>把六個維度放在一起，我的整體樣貌是什麼？</p>
   <p>把前面所有概念放在一起。這裡的六個數值，和前面章節共用同一份資料：在這裡調整，前面的圖也會一起改變。</p>
 
-  <div class="personas" aria-labelledby="personaTitle">
-    <p class="panel-title" id="personaTitle">載入虛構示範案例</p>
-    <p class="note">以下人物皆為虛構的示範案例，不代表任何特定職業或族群必然具有某種人生樣貌。</p>
-    <div class="persona-list" id="personaList"></div>
-    <div class="compare-ctl">
-      <label>比較兩個案例：
-        <select id="compareA" aria-label="比較案例一"></select>
-      </label>
-      <label>與
-        <select id="compareB" aria-label="比較案例二"></select>
-      </label>
-    </div>
-    <div id="compareTable" class="compare-table" aria-live="polite"></div>
-  </div>
 
   <div class="dash">
     <div class="dash-controls">
       <div class="slider" data-slider="workGain" data-label="一、工作非金錢收穫"></div>
-      <div class="slider" data-slider="workCost" data-label="二、工作身心消耗"></div>
+      <div class="slider" data-slider="workCost" data-label="二、工作身心消耗" data-note="數值高代表付出的身心成本多，不代表表現比較好。"></div>
       <div class="slider" data-slider="incomeSufficiency" data-label="三、收入充足感"></div>
-      <div class="slider" data-slider="relativeIncome" data-label="四、主觀相對收入感受"></div>
+      <div class="slider" data-slider="relativeIncome" data-label="四、主觀相對收入感受" data-note="數值高不必然代表比較幸福。5 代表與比較對象相近。"></div>
       <div class="slider" data-slider="perceivedFairness" data-label="五、報酬公平感"></div>
-      <div class="slider" data-slider="comparisonConcern" data-label="六、對社會比較的在意程度"></div>
+      <div class="slider" data-slider="comparisonConcern" data-label="六、對社會比較的在意程度" data-note="這是一種傾向的描述，沒有好壞之分。"></div>
       <button type="button" class="btn btn-small" data-action="reset">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>恢復初始設定</button>
     </div>
@@ -590,7 +576,6 @@
         <figure data-mini-fig="work"><figcaption>工作四象限</figcaption><div id="miniWork" class="chart"></div></figure>
         <figure data-mini-fig="income"><figcaption>收入四象限</figcaption><div id="miniIncome" class="chart"></div></figure>
       </div>
-      <div class="bars" id="bars" role="img" aria-label="六個維度的水平長條圖"></div>
       <p class="note">六個維度不會加總成單一幸福指數：它們描述的是不同的問題。</p>
     </div>
   </div>
@@ -598,13 +583,30 @@
   <div class="summary-grid">
     <div class="summary-card" id="sumCard" aria-live="polite"></div>
     <details class="summary-card fold">
-      <summary class="r-title">目前可能值得探索的矛盾</summary>
+      <summary class="r-title"><span id="tensionsTitle">目前可能值得探索的矛盾</span></summary>
       <div class="fold-body" id="tensions" aria-live="polite"></div>
     </details>
   </div>
   <details class="reflect fold">
     <summary class="r-title">個人反思問題</summary>
     <div class="fold-body" id="dashQuestions"></div>
+  </details>
+
+  <details class="personas fold">
+    <summary>看看其他人的地圖：5 個虛構案例</summary>
+    <div class="fold-body">
+    <p class="note">以下人物皆為虛構的示範案例，不代表任何特定職業或族群必然具有某種人生樣貌。</p>
+    <div class="persona-list" id="personaList"></div>
+    <div class="compare-ctl">
+      <label>比較兩個案例：
+        <select id="compareA" aria-label="比較案例一"></select>
+      </label>
+      <label>與
+        <select id="compareB" aria-label="比較案例二"></select>
+      </label>
+    </div>
+    <div id="compareTable" class="compare-table" aria-live="polite"></div>
+    </div>
   </details>
 
   <details class="same-net fold">
@@ -831,11 +833,11 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
-<script src="js/store.js?v=20261213p"></script>
-<script src="js/content.js?v=20261213p"></script>
-<script src="js/quadrant.js?v=20261213p"></script>
-<script src="js/card.js?v=20261213p"></script>
-<script src="js/main.js?v=20261213p"></script>
-<script src="js/glossary.js?v=20261213p"></script>
+<script src="js/store.js?v=20261213q"></script>
+<script src="js/content.js?v=20261213q"></script>
+<script src="js/quadrant.js?v=20261213q"></script>
+<script src="js/card.js?v=20261213q"></script>
+<script src="js/main.js?v=20261213q"></script>
+<script src="js/glossary.js?v=20261213q"></script>
 </body>
 </html>
