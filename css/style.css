@@ -561,3 +561,4 @@ p, li, dd { text-wrap: pretty; }
 .sim-key { font-family: var(--serif); font-weight: 700; margin-top: .6em !important; }
 .sim-msg + .note { margin: 10px 0 0; }
 .sim.fold > summary { font-size: 1.15rem; margin: 0; }
+.same-net.fold > summary { font-size: 1.15rem; padding-top: 2px; }
